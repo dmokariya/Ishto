@@ -77,5 +77,9 @@ jobs:
               php scripts/write-legacy-config.php
               php scripts/wait-for-db.php
               php artisan migrate --force --seed
-              vendor/bin/phpunit --colors=never
+              vendor/bin/phpunit --colors=never || {
+                echo '--- application log ---'
+                tail -n 200 storage/logs/laravel.log 2>/dev/null || true
+                exit 1
+              }
             '

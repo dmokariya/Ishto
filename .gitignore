@@ -67,3 +67,7 @@ recaptchalib.php
 
 # local backup tooling (writes to ~/Dashboard, not part of the public project)
 scripts/backup.sh
+
+# PHP error logs accidentally dropped in the web root
+error_log
+**/error_log
