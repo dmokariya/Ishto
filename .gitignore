@@ -64,3 +64,6 @@ AGENTS.md
 BACKUP.md
 phpinfo.php
 recaptchalib.php
+
+# local backup tooling (writes to ~/Dashboard, not part of the public project)
+scripts/backup.sh
