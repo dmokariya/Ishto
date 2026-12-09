@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  syntax:
+    name: PHP 5.6 syntax check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # php -l runs inside the same PHP version the application targets, so a
+      # construct that PHP 8 would reject (or silently accept) is judged as
+      # PHP 5.6 would judge it.
+      - name: Lint every tracked PHP file
+        run: |
+          set -euo pipefail
+          git ls-files -z '*.php' > "$RUNNER_TEMP/php-files"
+          docker run --rm \
+            -v "$PWD":/app:ro \
+            -v "$RUNNER_TEMP/php-files:/tmp/php-files:ro" \
+            -w /app \
+            php:5.6-cli \
+            bash -c 'set -e; while IFS= read -r -d "" file; do php -l "$file" > /dev/null || { echo "Syntax error in $file"; php -l "$file"; exit 1; }; done < /tmp/php-files'
+
+  smoke:
+    name: Smoke tests (PHP 5.6, MySQL 5.7)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      mysql:
+        image: mysql:5.7
+        env:
+          MYSQL_ROOT_PASSWORD: ishto-root
+          MYSQL_DATABASE: ishto
+          MYSQL_USER: ishto
+          MYSQL_PASSWORD: ishto
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -u root -pishto-root"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=40
+          --health-start-period=20s
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the demo image
+        run: docker build --tag ishto-demo:ci .
+
+      # --network host lets the container reach the MySQL service the runner
+      # published on 127.0.0.1:3306.
+      - name: Migrate, seed and run PHPUnit
+        run: |
+          set -euo pipefail
+          # APP_ENV is deliberately not passed: phpunit.xml sets it to testing,
+          # and PHPUnit does not overwrite variables that already exist in the
+          # environment. A pre-set APP_ENV would leave CSRF protection enabled
+          # and every POST test would fail.
+          docker run --rm --network host \
+            --entrypoint bash \
+            -e DB_CONNECTION=mysql \
+            -e DB_HOST=127.0.0.1 \
+            -e DB_PORT=3306 \
+            -e DB_DATABASE=ishto \
+            -e DB_USERNAME=ishto \
+            -e DB_PASSWORD=ishto \
+            -e DB_WAIT_ATTEMPTS=40 \
+            ishto-demo:ci -c '
+              set -e
+              cp -n .env.example .env
+              php artisan key:generate
+              php scripts/write-legacy-config.php
+              php scripts/wait-for-db.php
+              php artisan migrate --force --seed
+              vendor/bin/phpunit --colors=never
+            '

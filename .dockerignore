@@ -1,0 +1,48 @@
+# Build context hygiene. The application itself is small; the recovered copy
+# also holds gigabytes of pulled user media and the production database dump,
+# none of which may enter an image or a public build.
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+# dependencies and runtime artefacts
+vendor
+node_modules
+bootstrap/cache
+storage/logs
+storage/framework/cache
+storage/framework/sessions
+storage/framework/views
+
+# pulled production data and media (local only)
+data
+incoming
+public/upload
+public/uploads
+public/user
+public/find_friends
+public/error_log
+public/sitemap*.xml
+public/rss.xml
+public/feed.rss
+
+# third-party applications bundled in the old web root
+public/cometchat
+public/cometchat_old
+public/blog
+public/forum
+public/MPDF53
+public/mandrill
+public/twilio
+public/admin/assets
+public/admin.zip
+
+# archives, dumps and host leftovers
+*.zip
+*.tar.gz
+*.sql
+*.sql.gz
+*.log
+.DS_Store

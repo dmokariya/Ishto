@@ -56,3 +56,11 @@ bootstrap/cache/
 # generated local config for legacy scripts (never commit)
 public/config.local.php
 public/lib/config.local.php
+
+# operator notes, recovery scripts and working papers stay local
+private/
+tools/
+AGENTS.md
+BACKUP.md
+phpinfo.php
+recaptchalib.php
