@@ -201,6 +201,12 @@ class HomeController extends Controller {
 
         $input = Request::all();
 
+        // These reach the view through compact(); without a country or category
+        // filter they would never be defined and the page would fail.
+        $country_name = '';
+        $category_id = '';
+        $subcategory_id = '';
+
         if (Auth::check()) {
             $user = User::select('users.*', 'user_company.*', 'users.u_id as user_id', 'users.u_id as u_id', 'company_country.ctr_name as companyCountry', 'countries.ctr_name as userCountry', 'countries.ctr_pid as userPhoneCode')
                     ->leftJoin('countries', 'countries.ctr_id', '=', 'users.u_country')
