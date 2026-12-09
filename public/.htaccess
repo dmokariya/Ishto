@@ -1,0 +1,20 @@
+
+# No folder under the web root may be listed.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+
+# Files that are only meant for the server, whichever folder they sit in.
+RewriteRule \.(log|sql|env|ini|bak|zip|sh|dist)$ - [F,L,NC]
+RewriteRule (^|/)error_log$ - [F,L,NC]
+RewriteRule ^\.git - [F,L]
+
+# Uploaded files are data. Nothing under the upload folders may be run as code.
+RewriteRule ^(uploads?)/.*\.(php|phtml|phar|php[0-9]?|pl|py|cgi|sh)$ - [F,L,NC]
+</IfModule>

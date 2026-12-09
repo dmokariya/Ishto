@@ -1,0 +1,21 @@
+{
+    "name": "Ishto",
+    "short_name": "Ishto",
+    "theme_color": "#4A90E2",
+    "background_color": "#F7F8F9",
+    "start_url": "/?utm_source=launcher",
+    "display": "standalone",
+    "icons": [        
+        {
+            "src": "assets/img/logo-3x.png",
+            "type": "image/png",
+            "sizes": "144x144"
+        },
+        {
+            "src": "assets/img/logo-4x.png",
+            "type": "image/png",
+            "sizes": "192x192"
+        }
+    ],
+    "gcm_sender_id": "482941778795"
+}

@@ -1,0 +1,58 @@
+# ---- secrets -------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.ppk
+credentials*.csv
+*Login-pass*
+tools/.pull-creds
+
+# ---- pulled data (real user PII / large media) — local only --------------
+data/
+incoming/
+public/upload/
+public/uploads/
+public/user/
+public/find_friends/
+public/error_log
+public/sitemap*.xml
+public/rss.xml
+public/feed.rss
+
+# ---- third-party apps bundled in the web root (kept locally) --------------
+public/cometchat/
+public/cometchat_old/
+public/blog/
+public/forum/
+public/MPDF53/
+public/mandrill/
+public/twilio/
+public/admin/assets/
+public/admin/error_log
+public/admin.zip
+
+# ---- dependencies & runtime ---------------------------------------------
+/vendor/
+/node_modules/
+storage/logs/
+storage/framework/cache/
+storage/framework/sessions/
+storage/framework/views/
+bootstrap/cache/
+
+# ---- host leftovers ------------------------------------------------------
+*.tar.gz
+*.zip
+*.sql
+*.sql.gz
+
+# ---- mac / editor --------------------------------------------------------
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# generated local config for legacy scripts (never commit)
+public/config.local.php
+public/lib/config.local.php

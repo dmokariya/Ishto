@@ -1,0 +1,16 @@
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    RewriteRule ^index\.php$ - [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule . /index.php [L]
+
+    # Server side files that must never be downloaded from here.
+    RewriteRule \.(log|sql|env|ini|bak|zip|sh|dist)$ - [F,L,NC]
+    RewriteRule (^|/)error_log$ - [F,L,NC]
+
+    # Images handled by the panel are data, never code.
+    RewriteRule ^images/.*\.(php|phtml|phar|php[0-9]?|pl|py|cgi|sh)$ - [F,L,NC]
+</IfModule>
