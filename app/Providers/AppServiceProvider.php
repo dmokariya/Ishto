@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Country;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -14,8 +15,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $countries = Country::all()->toArray();
-        view()->share('countries', $countries);
+        // The country list feeds the header on every page, but on a fresh install
+        // the table does not exist yet: artisan migrate would fail here before it
+        // had a chance to create it.
+        if (!Schema::hasTable('countries')) {
+            view()->share('countries', array());
+            return;
+        }
+
+        view()->share('countries', Country::all()->toArray());
     }
 
     /**

@@ -1,6 +1,6 @@
 # Ishto — application review
 
-Reviewed: 2026-12-09, from the recovered snapshot at `/Users/dinesh/Documents/Apps/Ishto`.
+Reviewed: 2026-12-09, from the recovered snapshot at `/Users/dinesh/Documents/Apps/Ishto-archive`.
 Scope: `app/`, `resources/views/`, `config/`, `composer.json`, `package.json`, `gulpfile.js`,
 the front-end JS in `public/assets/script/`, and read-only schema checks against
 `data/mysql_backup/ishto.sql.gz` (schema only — row data is another agent's scope).
