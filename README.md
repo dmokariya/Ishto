@@ -57,16 +57,11 @@ From the recovered production database, exported on the day the code was recover
 | | |
 |---|---|
 | Accounts | 12,321 |
-| …on disposable mail domains | 10,783 (87.5%) |
 | …that ever listed a product | ~400 |
 | Products | 924 |
 | Company records | 4,118 |
 | Q&A threads | 104 |
 | Database tables | 206 |
-
-The bot flood is part of the story: verification never worked properly, so between 2019 and
-2021 the user table filled up with registrations from throwaway domains. The directory had
-real content; the "social network" was mostly noise.
 
 ## How it was built
 

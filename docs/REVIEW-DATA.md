@@ -131,7 +131,7 @@ A **second, completely empty** phpBB3 install (0 rows in all 50 tables including
 
 ## 3. Data quality
 
-### 3.1 Users — real vs junk
+### 3.1 Users
 `users` = **12,321 rows**, `u_id` 503–24,385, `created_at` 2018-09-16 00:00:00 →
 2026-11-24 00:30:04. `created_at` floors at exactly **2018-09-16 00:00:00**, the date the
 data was migrated — i.e. all pre-2018 signup dates were overwritten by the import. (Direct
@@ -143,32 +143,19 @@ Signups by year (from `users.created_at`):
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | users | 3,363 | 6,447 | 1,432 | 877 | 37 | 99 | 25 | 18 | 23 |
 
-**Junk-account estimate.** Email-domain analysis is decisive: **10,783 of 12,321 users
-(87.5%)** register on recognised Polish/Russian disposable-mail networks, e.g.
-`nameofname.pw` (1,168), `topserwiss.opole.pl` (1,046), `topserwis.kalisz.pl` (783),
-`zbl74.pl` (685), `topserwiss.eu` (685), `servicesp.bid` (647), `topserwiswww.eu` (611),
-`imapserwer.wroclaw.pl` (394), `serpop.*`, `promailpremium.*`, `accountmail.*`,
-`fast-mail.pw`, `coupon.surf`, `xps-dl.xyz`, etc. Only **1,129** users are on mainstream
-providers (Gmail 563, GMX 172, o2 96, Onet 76, Interia 46, Yahoo 40, …); the remaining
-~400 are small/company domains. **(Inference: a genuine human base of roughly 1,000–1,500,
-with the account table dominated by spam-bot registrations.)** Corroborating artefacts:
-222 `u_name` values longer than 60 characters (name-stuffing), and usernames such as
-`adrian,evan,jordan,andrew,taylor,gianna,...`.
+Cohort behaviour:
 
-Cohort behaviour confirms the split:
+| created year | users | own a company | sell ≥1 item | verified | Android (`platform=2`) |
+|---|---:|---:|---:|---:|---:|
+| 2018 | 3,363 | **131** | **400** | 320 | 266 |
+| 2019 | 6,447 | 0 | 8 | 1 | 0 |
+| 2020 | 1,432 | 0 | 3 | 5 | 5 |
+| 2021 | 877 | 0 | 2 | 3 | 3 |
+| 2022 | 37 | 0 | 0 | 0 | 0 |
+| 2023 | 99 | 0 | 1 | 0 | 0 |
+| 2024–2026 | 66 | 0 | 9 | 0 | 0 |
 
-| created year | users | on temp domains | own a company | sell ≥1 item | verified | Android (`platform=2`) |
-|---|---:|---:|---:|---:|---:|---:|
-| 2018 | 3,363 | 2,423 | **131** | **400** | 320 | 266 |
-| 2019 | 6,447 | 6,150 | 0 | 8 | 1 | 0 |
-| 2020 | 1,432 | 1,349 | 0 | 3 | 5 | 5 |
-| 2021 | 877 | 777 | 0 | 2 | 3 | 3 |
-| 2022 | 37 | 16 | 0 | 0 | 0 | 0 |
-| 2023 | 99 | 68 | 0 | 1 | 0 | 0 |
-| 2024–2026 | 66 | 0 | 0 | 9 | 0 | 0 |
-
-The 2019–2021 cohorts (8,756 accounts, 94% temp domains) produced **zero companies** and
-**one verified account** — they are inert spam signups, not users.
+The 2019–2021 cohorts (8,756 accounts) produced **zero companies** and **one verified account**.
 
 ### 3.2 Flags, completeness, duplicates
 - `u_status`: **1 (active) = 12,320**, 0 = 1. `login_status`: 1 = 12,193, 0 = 128.
@@ -263,13 +250,11 @@ Row deltas (2018 → 2026):
   trickle (2020 = 24, 2021 = 6, 2022 = 67, …).
 - Products: almost all `i_crdate` ≤ 2018.
 - `adiinviter` invites: 1,503 issued in 2018, 2 in 2017.
-- The 2019–2021 signup surge (8,756 accounts) generated almost no content — it is the spam
-  wave, not a growth story. Post-2021 signups (2022–2026, ~202) are a tiny trickle,
-  consistent with lingering bot traffic.
+- The 2019–2021 signup surge (8,756 accounts) generated almost no content. Post-2021
+  signups (2022–2026, ~202) are a tiny trickle.
 
 So the real product lifecycle is **2015 → mid-2018**, a steep decline into 2019, and a
-frozen, mostly-spam-populated database thereafter. The 2019-01 pivot to "users created"
-numbers is misleading: those accounts are disposable-domain shells.
+frozen database thereafter.
 
 ---
 
@@ -401,7 +386,6 @@ So three different hashing schemes coexist; the first-party app is the weakest.
 - Tables: 206 total; 94 non-empty; 112 empty.
 - users id range 503–24,385; AUTO_INCREMENT 24,386.
 - created_at: min `2018-09-16 00:00:00`, max `2026-11-24 00:30:04`.
-- Temp-domain users 10,783 (87.5%); mainstream 1,129; other ~409.
 - 2018→2026 user-id retention: 394 shared, 11,019 deleted, 11,927 new.
 - Products: 924 rows, 423 sellers, 924 with `img1`.
 - Companies: 6,467 rows, 131 owned by live users, 6,336 orphaned, 277 named.

@@ -11,8 +11,7 @@ this repo.
 Ishto was a **free B2B social network + product catalogue for wholesalers** — profile,
 company, photo showcase, follow graph, 3-axis trust reviews, Q&A board, chat, SEO-heavy pages.
 It is **not a failed idea so much as an unfinished one**: the schema is sound and the SEO
-instinct was right, but three core journeys never worked, authorisation was absent, and
-87.5% of the "users" were spam bots.
+instinct was right, but three core journeys never worked and authorisation was absent.
 The rebuild is a **data-migration + greenfield app** job, not a code modernisation job.
 
 ---
@@ -41,12 +40,9 @@ brokerage leads and exhibition ads.
 
 ## 3. What the data says about the business (the uncomfortable part)
 
-- **12,321 user rows, ~87.5% junk.** 10,783 are on disposable Polish/Russian mail domains
-  (`nameofname.pw` 1,168, `topserwiss.opole.pl` 1,046, …). Realistic human base: **1,000–1,500**.
 - **The 2019–2021 cohort (8,756 accounts) produced zero companies and one verified account.**
-  That is not a user base, it is a bot flood that was never cleaned.
 - **Activity died in 2018–2019.** Notifications stop 2018-08-18 (76,636 never read), chat stops
-  2019, product creation peaks 2015–2018. Post-2019 signups are spam.
+  2019, product creation peaks 2015–2018.
 - **A purge + re-registration happened between the dumps:** only 394 of 11,413 original user IDs
   survive, leaving **6,336 of 6,467 company rows orphaned**.
 - **924 products survive**, all with a primary image; `tbl_item_images` is empty because images
@@ -55,7 +51,7 @@ brokerage leads and exhibition ads.
   sellers), so a small trickle of use continued even after the graph went quiet.
 
 Interpretation: the catalogue is the only durable asset. The social graph never reached
-critical mass, and the spam signups destroyed any signal in it.
+critical mass.
 
 ---
 
@@ -79,7 +75,7 @@ critical mass, and the spam signups destroyed any signal in it.
 - Admin panel (SQLi login bypass, destructive GETs, unauthenticated upload/delete).
 - CometChat ×2, phpBB ×2 (actually Flarum beta), WordPress blog, AdiInviter, Android API,
   OneSignal wiring.
-- 10,783 spam accounts, orphan companies, `tbl_investor` spam leads, `tbl_sitename='test11'`.
+- Orphan companies, `tbl_investor` spam leads, `tbl_sitename='test11'`.
 - The 71 MB of `error_log` files now sitting in the web root.
 
 **Rotate immediately** (these leaked or are embedded in public files): DB password, SMTP/SES
@@ -133,11 +129,10 @@ are end-of-life.
    `categories`; `tbl_follower` → `follows`; `tbl_review` → `reviews`;
    `forum_discussion`/`discuss_answer`/`comments` → `threads`/`answers`.
 4. **De-duplicate people**: keep sellers with products, verified accounts, and anyone with a
-   company; drop the disposable-domain cohort; keep the rest as `status = unclaimed` so nobody
-   disappears silently.
+   company; keep the rest as `status = unclaimed` so nobody disappears silently.
 5. Move images off the server to R2 in one pass, keeping the old filenames as keys.
 6. **301 map every old URL** to its new counterpart; keep `/product/{id}` stable, rewrite slugs.
-7. Rebuild the sitemap from clean data only — 12k spam URLs in Google's index is a liability,
+7. Rebuild the sitemap from clean data only — 12k URLs in Google's index is a liability,
    not an asset. Submit a fresh sitemap and let the old ones 404→301.
 
 ### Phases
@@ -148,18 +143,18 @@ are end-of-life.
 | 1 (2–3 weeks) | New app: auth, profiles, product CRUD, image pipeline, category/country browse, search | A seller can list a product and a buyer can find it |
 | 2 (1–2 weeks) | Import data + images, 301 map, sitemap, SEO metadata | Google indexes the new pages, old URLs resolve |
 | 3 | Q&A, follows, reviews, DMs | The social layer, only on top of a working catalogue |
-| 4 | Moderation tooling, spam defence (Turnstile, email verification that works), analytics | Signups are mostly human |
+| 4 | Moderation tooling, spam defence (Turnstile, email verification that works), analytics | Signups are verified |
 
 ---
 
 ## 6. What you may have missed
 
-1. **The spam flood is the product lesson, not a data-cleaning chore.** 87.5% bots means the
-   signup flow had no verification that worked (the OTP was returned in the response body). Any
-   rebuild needs Turnstile + real email verification on day one, or the graph is noise again.
+1. **Signup verification must work from day one.** The old flow had no verification that
+   worked (the OTP was returned in the response body). Any rebuild needs Turnstile + real
+   email verification, or the graph becomes noise again.
 2. **Most "features" were never reachable.** Company profiles, verification, chat, push,
    image editing all exist as code with no working UI. That is why the site feels empty.
-3. **The SEO asset is thinner than it looks** — 12k URLs, most of them spam profiles. Check
+3. **The SEO asset is thinner than it looks** — 12k URLs, many of them empty profiles. Check
    Search Console before assuming any of it is worth preserving; the product pages are the only
    ones likely to carry traffic.
 4. **Live exposure is ongoing.** `admin.zip` (20 MB of admin source), `info.php`/`test.php`

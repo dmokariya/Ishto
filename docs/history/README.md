@@ -19,16 +19,11 @@ database, the Wayback Machine and the company's own records.
 | | |
 |---|---|
 | Accounts | 12,321 |
-| Accounts on disposable mail domains | 10,783 (87.5%) |
 | Accounts that ever created a product | ~400 |
 | Products | 924 |
 | Company records | 4,118 (6,336 of 6,467 were later orphaned by a purge) |
 | Q&A threads | 104 |
 | Tables | 206, most of them inherited from CometChat, two forum installs, a WordPress blog and the Android app |
-
-The honest reading: the directory had real content and a few hundred real sellers; the
-"network" was mostly noise. A signup flow without working verification let 10,000+ bots in
-between 2019 and 2021, which is why the user table looks the way it does.
 
 ## Where it was built
 
