@@ -37,14 +37,12 @@
                                 <li class="main-menu {{isset($category_id) && $category_id == $c['id'] ? 'active' : ''}} main_category_li">
                                     <a data-toggle="collapse" data-parent="#menu-content" data-target="#s{{$c['id']}}" data-cat-id="{{$c['id']}}" data-cat-name="{{ucwords($c['text'])}}" href="{{route('products',[$c['id'],slugify($c['text'])]).(Request::get('country') ? '?country='.Request::get('country') : '')}}">
                                         <span class="catName">{{ucwords($c['text'])}}</span>
-                                        <!-- <span class="badge">{{$c['count_products']}}</span> -->
                                         <div class="clearfix"></div>
                                     </a>
                                     @if(count($c['sub_category']))
                                     <ul class="sub-menu collapse {{isset($category_id) && $category_id == $c['id'] ? 'in' : ''}}" id="s{{$c['id']}}">
                                         @foreach($c['sub_category'] as $sc)
                                         <li class="{{isset($subcategory_id) && $subcat_name && $subcategory_id == $sc['i_id'] ? 'active' : ''}}">
-                                            <!-- ({{$sc['count_products']}}) -->
                                             <a href="{{route('products',[$sc['i_id'],slugify($c['text']),slugify($sc['i_subctname'])]).(Request::get('country') ? '?country='.Request::get('country') : '')}}" data-cat-id="{{$sc['i_catid']}}" data-subcat-id="{{$sc['i_id']}}" data-subcat-name="{{ucwords($sc['i_subctname'])}}">{{ucwords($sc['i_subctname'])}}</a>
                                         </li>
                                         @endforeach
