@@ -54,7 +54,7 @@ class DemoSiteTest extends TestCase
 
         $this->assertResponseStatus(200);
 
-        $html = $response->getContent();
+        $html = $this->response->getContent();
         $this->assertTrue(strpos($html, 'name="firstName"') !== false, 'The signup form is missing the first name field.');
         $this->assertTrue(strpos($html, 'name="email"') !== false, 'The signup form is missing the email field.');
     }
@@ -77,7 +77,7 @@ class DemoSiteTest extends TestCase
 
         $this->assertResponseStatus(200);
 
-        $payload = json_decode($response->getContent(), true);
+        $payload = json_decode($this->response->getContent(), true);
         $this->assertSame('success', $payload['result']);
         $this->seeInDatabase('users', array('u_email' => $email));
     }
@@ -91,7 +91,7 @@ class DemoSiteTest extends TestCase
 
         $this->assertResponseStatus(200);
 
-        $payload = json_decode($response->getContent(), true);
+        $payload = json_decode($this->response->getContent(), true);
         $this->assertSame('success', $payload['result']);
         $this->assertTrue(Auth::check(), 'The login response was successful but no user was signed in.');
     }
@@ -104,7 +104,7 @@ class DemoSiteTest extends TestCase
 
         $newest = DB::table('tbl_item')->where('i_status', 1)->orderBy('i_id', 'desc')->value('i_name');
         $this->assertTrue(
-            strpos($response->getContent(), ucwords($newest)) !== false,
+            strpos($this->response->getContent(), ucwords($newest)) !== false,
             'The product listing did not render the newest seeded product (' . $newest . ').'
         );
     }
@@ -117,7 +117,7 @@ class DemoSiteTest extends TestCase
 
         $this->assertResponseStatus(200);
         $this->assertTrue(
-            strpos($response->getContent(), ucwords($product->i_name)) !== false,
+            strpos($this->response->getContent(), ucwords($product->i_name)) !== false,
             'The product page did not render the product name.'
         );
     }
@@ -130,7 +130,7 @@ class DemoSiteTest extends TestCase
 
         $this->assertResponseStatus(200);
         $this->assertTrue(
-            strpos($response->getContent(), $thread->title) !== false,
+            strpos($this->response->getContent(), $thread->title) !== false,
             'The Q&A index did not render the seeded thread "' . $thread->title . '".'
         );
     }
@@ -146,7 +146,7 @@ class DemoSiteTest extends TestCase
 
         $this->assertResponseStatus(200);
 
-        $payload = json_decode($response->getContent(), true);
+        $payload = json_decode($this->response->getContent(), true);
         $this->assertSame('validation_error', $payload['result']);
         $this->assertSame($before, DB::table('tbl_item')->count(), 'An invalid product form must not insert a row.');
     }
