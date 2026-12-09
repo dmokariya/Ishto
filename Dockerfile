@@ -32,7 +32,7 @@ RUN set -eux; \
     printf 'deb http://archive.debian.org/debian-security %s/updates main\n' "$suite" >> /etc/apt/sources.list; \
     echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99ishto-archive; \
     apt-get update; \
-    apt-get install -y --no-install-recommends \
+    apt-get install -y --no-install-recommends --allow-unauthenticated \
         libmcrypt-dev \
         libpng-dev \
         libjpeg62-turbo-dev \
